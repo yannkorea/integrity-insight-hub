@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹 · 호스팅 · 인프라 · 배포 실무 가이드 (V3) | 인터그리티 인사이트 허브</title>
+  <meta name="description" content="도메인·DNS·네임서버·SSL/TLS 연결부터 정적/동적/서버리스 호스팅, 빌드·프리뷰·프로덕션 배포와 롤백까지 웹 인프라 전 과정을 정리했습니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "웹 · 호스팅 · 인프라 · 배포 실무 가이드 (V3)",
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-13",
+    "author": { "@type": "Organization", "name": "인터그리티 (INTEGRITY)" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --ink-primary: #1a1f2c;
+      --ink-secondary: #4a5262;
+      --brand-navy: #14243e;
+      --border-line: #e5e2da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.75;
+    }
+    .doc-wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 48px 24px 88px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: var(--brand-navy);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .doc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: 14px;
+      padding: 36px 32px;
+    }
+    .doc-meta {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 1.85rem;
+      color: var(--brand-navy);
+      margin: 0 0 12px;
+      line-height: 1.3;
+    }
+    .doc-lead {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+      margin: 0 0 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-line);
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: var(--brand-navy);
+      margin: 36px 0 14px;
+    }
+    h3 {
+      font-size: 1.1rem;
+      color: var(--ink-primary);
+      margin: 24px 0 10px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--border-line);
+      margin: 28px 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border-line);
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+    }
+    ul, ol {
+      padding-left: 22px;
+      margin: 10px 0 20px;
+    }
+    li { margin-bottom: 8px; }
+    code {
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    pre {
+      background: #1a1f2c;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+  <main class="doc-wrap">
+    <a class="back-link" href="../index.html">← 인사이트 허브 목록으로 돌아가기</a>
+    <article class="doc-card">
+      <div class="doc-meta">A · 웹·인프라·개발 | 기준글 A1 | 최종 수정일: 2026-12-13</div>
+      <h1>웹 · 호스팅 · 인프라 · 배포 실무 가이드 (V3)</h1>
+      <p class="doc-lead">도메인·DNS·네임서버·SSL/TLS 연결부터 정적/동적/서버리스 호스팅, 빌드·프리뷰·프로덕션 배포와 롤백까지 웹 인프라 전 과정을 정리했습니다.</p>
+      <h2>1. 한눈에 보는 요약: 웹사이트는 어떻게 연결되고 움직이는가?</h2>
+      <p>웹사이트가 화면에 뜨기까지는 <strong>주소와 길 찾기(도메인·DNS·네임서버·SSL/TLS)</strong>, <strong>파일 보관과 전달(호스팅·정적/동적·서버리스·CDN·캐시)</strong>, <strong>조립과 공개(빌드·프리뷰/스테이징·배포/프로덕션·롤백)</strong>, 그리고 <strong>주소 이동과 외부 연동(301 리다이렉트·웹훅·API)</strong>이 맞물려 돌아갑니다.</p>
+      <p>이 구조를 알아 두면 사이트 오픈이나 수정 시 &quot;왜 안 열리지?&quot;, &quot;왜 옛날 화면이 보이지?&quot;, &quot;주소를 옮길 때 무엇을 챙겨야 하지?&quot;라는 질문 앞에서 원인을 짚고 실수를 줄일 수 있습니다.</p>
+      <h2>2. 주소와 길 찾기: 도메인 · DNS · 네임서버 · SSL/TLS</h2>
+      <ul>
+      <li><strong>도메인 (Domain):</strong> 인터넷상에서 웹사이트를 부르는 대표 주소 이름입니다. (integrity.kr, yannkorea.com 같은 형태)</li>
+      <li><strong>실무 기준:</strong> 주소를 등록하는 것만으로 사이트가 열리지 않으며, 실제 서비스가 올라간 공간·경로와 연결할 대표 주소를 명확히 정해 두어야 합니다.</li>
+      <li><strong>흔한 실수:</strong> www 주소와 www 없는 주소(non-www, 루트/APEX 도메인)를 둘 다 열어 두면서 대표 주소를 통일하지 않아 접속 경로가 나뉘는 경우입니다.</li>
+      <li><strong>DNS (Domain Name System):</strong> 사람이 읽는 도메인 이름을 서버 위치나 다른 주소로 연결해 주는 안내 체계입니다.</li>
+      <li><strong>실무 기준:</strong> 도메인 등록처와 호스팅·빌더가 다를 때 대표 레코드(A 레코드 — IPv4 연결, AAAA 레코드 — IPv6 연결, CNAME — 다른 도메인 연결, TXT — 소유권 인증·메일·보안 기록, MX — 메일 수신 서버 지정)를 맞춰야 합니다. 루트 도메인에는 표준 CNAME을 직접 두기 어려운 제약이 있어 A 레코드나 플랫폼의 루트 연결 방식을 확인해야 합니다.</li>
+      <li><strong>TTL (Time To Live):</strong> DNS 응답이 임시 저장(캐시)되어 유지되는 시간입니다. 네임서버나 DNS 레코드를 바꾼 뒤 즉시 반영되지 않고 시간이 걸리는 이유입니다.</li>
+      <li><strong>네임서버 (Name Server):</strong> 해당 도메인의 DNS 레코드를 실제로 관리하고 응답하는 권한 서버(관리 주체)입니다. 외부 호스팅이나 클라우드로 네임서버를 옮긴 뒤 옛 도메인 관리 화면에서 레코드를 고치면 반영되지 않습니다.</li>
+      <li><strong>SSL/TLS &amp; HTTPS:</strong> 통신 내용을 암호화하고 서버 신원을 확인하는 보안 기술·인증서 체계이며, HTTPS는 암호화 통신을 사용하는 웹 접속 프로토콜(https://)입니다. 새 도메인 연결 직후에는 인증서 발급과 적용이 끝날 때까지 잠깐 기다려야 할 수 있습니다.</li>
+      </ul>
+      <h2>3. 파일 보관과 전달 속도: 호스팅 · 정적/동적 · 서버리스 · CDN · 캐시</h2>
+      <ul>
+      <li><strong>호스팅 (Hosting):</strong> 웹사이트 파일(HTML, CSS, JS, 이미지 등)과 데이터가 자리 잡고 외부 요청에 응답하는 공간·인프라입니다.</li>
+      <li><strong>정적(Static) · 동적(Dynamic) · 서버리스(Serverless):</strong> 정적은 미리 만들어 둔 파일을 그대로 빠르게 내려주는 방식(SSG 포함)이고, 동적은 요청이 올 때마다 서버 로직이나 DB가 개입해 응답을 만들어 내는 방식(SSR 포함)입니다. 서버리스는 상시 켜진 서버를 직접 관리하지 않고 요청·이벤트 순간에 함수가 실행되는 실행 방식이며, 서버리스 환경에서도 동적 처리가 가능합니다.</li>
+      </ul>
+      <div class="table-wrap"><table><thead><tr>
+      <th>구분 축</th>
+      <th>개념</th>
+      <th>어떻게 동작하나?</th>
+      <th>대표 활용 예시</th>
+      </tr></thead><tbody>
+      <tr>
+      <td>전달·생성 구조</td>
+      <td>정적 (Static / SSG)</td>
+      <td>미리 만든 파일(HTML/CSS/JS/이미지)을 그대로 빠르게 전달</td>
+      <td>브랜드 소개 페이지, 자료실 안내 페이지, 랜딩페이지</td>
+      </tr>
+      <tr>
+      <td>전달·생성 구조</td>
+      <td>동적 (Dynamic / SSR)</td>
+      <td>요청 시 서버 로직이나 DB가 개입해 화면·데이터를 조합·응답</td>
+      <td>회원 조회, DB 기반 검색·필터, 주문·관리 기능</td>
+      </tr>
+      <tr>
+      <td>실행 환경 방식</td>
+      <td>서버리스 (Serverless)</td>
+      <td>상시 서버 관리 대신 요청·이벤트 시점에 함수/클라우드가 실행 처리</td>
+      <td>폼 접수 후 후속 처리, 외부 API 호출·연동 함수</td>
+      </tr>
+      </tbody></table></div>
+      <ul>
+      <li><strong>CDN (Content Delivery Network):</strong> 방문자와 가까운 거점 서버에 자산을 미리 담아 두고 빠르게 전달하는 전송망입니다.</li>
+      <li><strong>캐시 (Cache):</strong> 반복 조회를 줄이기 위해 데이터를 임시 저장해 두는 계층(브라우저 캐시, CDN 캐시, 서버 캐시)입니다. 수정 후 옛 화면이 보이면 시크릿 창이나 강력 새로고침, CDN 캐시 무효화로 확인합니다.</li>
+      </ul>
+      <h2>4. 조립·검증·공개·복구: 빌드 · 프리뷰 · 스테이징 · 프로덕션 · 배포 · 롤백</h2>
+      <ul>
+      <li><strong>빌드 (Build):</strong> 소스 코드, 템플릿, 스타일, 스크립트 등을 웹에서 서비스할 수 있는 결과물로 조립·변환하는 과정입니다.</li>
+      <li><strong>프리뷰 (Preview) vs 스테이징 (Staging):</strong> 프리뷰는 작업 단위별로 생성되어 변경 내용을 미리 확인하는 임시 주소이고, 스테이징은 실서비스와 비슷한 환경에서 통합 검증을 거치는 테스트 환경입니다.</li>
+      <li><strong>프로덕션 (Production) &amp; 배포 (Deploy):</strong> 배포는 조립된 결과물을 실제 접속 가능한 환경에 올려 반영하는 작업이며, 프로덕션은 실제 방문자와 검색엔진이 이용하는 실서비스 운영 환경입니다.</li>
+      <li><strong>롤백 (Rollback):</strong> 배포 후 장애나 깨짐이 생겼을 때 직전의 정상 동작 버전으로 되돌리는 복구 조치입니다. 단, 배포 버전을 되돌려도 데이터베이스에 이미 쌓이거나 바뀐 데이터는 자동으로 원복되지 않으므로 별도로 확인해야 합니다.</li>
+      </ul>
+      <h2>5. 주소 이동과 외부 연동: 301 리다이렉트 · 웹훅 · API</h2>
+      <ul>
+      <li><strong>301 리다이렉트 (301 Redirect):</strong> 옛 주소로 들어온 요청과 검색 신호를 새 주소로 영구 이동시키는 규칙입니다. (302는 임시 이동, 404는 페이지 없음)</li>
+      </ul>
+      <div class="table-wrap"><table><thead><tr>
+      <th>상태 / 방식</th>
+      <th>뜻</th>
+      <th>주로 쓰이는 상황</th>
+      <th>실무상 주의점</th>
+      </tr></thead><tbody>
+      <tr>
+      <td>301 리다이렉트</td>
+      <td>영구 이동</td>
+      <td>도메인 이전, URL 구조 변경</td>
+      <td>체인·루프 피하기, 일정 기간(최소 1년 이상 권장) 유지</td>
+      </tr>
+      <tr>
+      <td>302 리다이렉트</td>
+      <td>임시 이동</td>
+      <td>짧은 점검, 일시적 경로 우회</td>
+      <td>영구 이전인데 302를 쓰면 새 주소 평가 이전에 불리할 수 있음</td>
+      </tr>
+      <tr>
+      <td>404 (Not Found)</td>
+      <td>페이지 없음</td>
+      <td>삭제된 페이지, 잘못된 링크·오타</td>
+      <td>깨진 링크나 누락된 301로 방문자 이탈이 생기지 않는지 확인</td>
+      </tr>
+      </tbody></table></div>
+      <ul>
+      <li><strong>웹훅 (Webhook):</strong> 특정 이벤트가 발생했을 때 미리 지정된 주소로 알림·데이터를 밀어 보내는(푸시, Push) 방식입니다. 재시도(Retry)에 대비한 중복 처리 방지와 서명/인증 검증을 함께 고려합니다.</li>
+      <li><strong>API (Application Programming Interface):</strong> 프로그램끼리 정해진 규칙에 따라 기능을 호출하거나 데이터를 요청·응답으로 주고받는 창구입니다. 비밀 API 키나 인증 정보는 브라우저(프론트엔드) 코드에 노출하지 않도록 서버나 안전한 중계 계층에서 다룹니다.</li>
+      </ul>
+      <h2>6. 자주 겪는 상황 진단 &amp; 주소 이전 체크리스트</h2>
+      <div class="table-wrap"><table><thead><tr>
+      <th>상황</th>
+      <th>먼저 의심할 원인</th>
+      <th>현장에서 해볼 확인 방법</th>
+      </tr></thead><tbody>
+      <tr>
+      <td>1. 사이트가 안 열려요</td>
+      <td>도메인 미연결, DNS 레코드 오기입, 네임서버 불일치, TTL 전파 대기, SSL 적용 대기</td>
+      <td>브라우저 시크릿 창으로 접속해 보고, DNS 조회 도구와 HTTP 응답 헤더로 연결 상태 점검</td>
+      </tr>
+      <tr>
+      <td>2. 수정했는데 옛날 화면이 보여요</td>
+      <td>브라우저 캐시, CDN 캐시, 캐시 정책(Cache-Control) 또는 파일명 미갱신</td>
+      <td>시크릿 창이나 강력 새로고침으로 확인하고, CDN 캐시 무효화 또는 파일 해시 갱신 점검</td>
+      </tr>
+      <tr>
+      <td>3. 주소를 옮길 때 뭘 챙기나요?</td>
+      <td>대표 도메인(www/non-www) 통일, 301 리다이렉트 누락 또는 체인/루프, SSL 적용</td>
+      <td>구주소 접속 시 301로 새 주소에 바로 도착하는지 확인하고 검색도구 설정 점검</td>
+      </tr>
+      </tbody></table></div>
+    </article>
+  </main>
+</body>
+</html>

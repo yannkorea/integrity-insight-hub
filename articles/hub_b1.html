@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기획 · UX · 정보구조(IA) · 전환 설계 실무 가이드 (V2) | 인터그리티 인사이트 허브</title>
+  <meta name="description" content="와이어프레임·프로토타입 단계부터 정보구조(IA), 허브와 스포크 콘텐츠 설계, 랜딩페이지 CTA, 퍼널 전환율(CVR), 리드 마그넷 기준을 정리했습니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "기획 · UX · 정보구조(IA) · 전환 설계 실무 가이드 (V2)",
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-13",
+    "author": { "@type": "Organization", "name": "인터그리티 (INTEGRITY)" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --ink-primary: #1a1f2c;
+      --ink-secondary: #4a5262;
+      --brand-navy: #14243e;
+      --border-line: #e5e2da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.75;
+    }
+    .doc-wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 48px 24px 88px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: var(--brand-navy);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .doc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: 14px;
+      padding: 36px 32px;
+    }
+    .doc-meta {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 1.85rem;
+      color: var(--brand-navy);
+      margin: 0 0 12px;
+      line-height: 1.3;
+    }
+    .doc-lead {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+      margin: 0 0 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-line);
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: var(--brand-navy);
+      margin: 36px 0 14px;
+    }
+    h3 {
+      font-size: 1.1rem;
+      color: var(--ink-primary);
+      margin: 24px 0 10px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--border-line);
+      margin: 28px 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border-line);
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+    }
+    ul, ol {
+      padding-left: 22px;
+      margin: 10px 0 20px;
+    }
+    li { margin-bottom: 8px; }
+    code {
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    pre {
+      background: #1a1f2c;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+  <main class="doc-wrap">
+    <a class="back-link" href="../index.html">← 인사이트 허브 목록으로 돌아가기</a>
+    <article class="doc-card">
+      <div class="doc-meta">B · 기획·UX·전환 | 기준글 B1 | 최종 수정일: 2026-12-13</div>
+      <h1>기획 · UX · 정보구조(IA) · 전환 설계 실무 가이드 (V2)</h1>
+      <p class="doc-lead">와이어프레임·프로토타입 단계부터 정보구조(IA), 허브와 스포크 콘텐츠 설계, 랜딩페이지 CTA, 퍼널 전환율(CVR), 리드 마그넷 기준을 정리했습니다.</p>
+      <h2>1. 한눈에 보는 요약: 왜 좋은 화면만으로는 전환이 안 될까?</h2>
+      <p>A1이 주소를 연결하고 파일을 올리는 길과 공간을, A2가 화면·서버·데이터·보안·성능의 작동을 다뤘다면, <strong>B1은 방문자가 무엇을 보고 어떻게 이해해서 다음 행동(문의·신청·구독·자료 받기)까지 이어지는지</strong>를 다룹니다.</p>
+      <h2>2. 기획 · UX/UI · 시안 제작 · 온보딩</h2>
+      <ul>
+      <li><strong>기획 (Planning):</strong> 툴이나 디자인을 고르기 전에 &quot;이 화면을 본 방문자가 무엇을 이해하고 어떤 행동을 하길 원하는가&quot;를 한 문장으로 세웁니다.</li>
+      <li><strong>UX vs UI:</strong> UX는 탐색·읽기·입력 전 과정에서 겪는 사용성과 경험 전반이며, UI는 버튼·메뉴·입력창·글자 배치 같은 시각·조작 인터페이스입니다.</li>
+      <li><strong>와이어프레임 · 프로토타입 · 시안:</strong> 정보 배치(와이어프레임) → 흐름 검증(프로토타입) → 시각 디자인(시안) 순서로 진행해 구조와 동선을 먼저 확정합니다.</li>
+      <li><strong>온보딩 (Onboarding):</strong> 방문자가 들어왔을 때 다음에 어디로 갈지 분명한지 점검하고, 문의·신청 직후에는 접수 완료 안내와 다음 확인 절차를 명확히 보여 줍니다.</li>
+      </ul>
+      <h2>3. 정보구조(IA) · 아카이브 · 허브와 스포크</h2>
+      <div class="table-wrap"><table><thead><tr>
+      <th>구조 요소</th>
+      <th>역할</th>
+      <th>핵심 기준</th>
+      <th>자주 생기는 실수</th>
+      </tr></thead><tbody>
+      <tr>
+      <td>IA (정보구조)</td>
+      <td>메뉴·페이지·주제 계층 설계</td>
+      <td>다음 이동 경로가 분명하고 분류가 겹치지 않는가</td>
+      <td>내부 기준 메뉴명, 과도한 세분화</td>
+      </tr>
+      <tr>
+      <td>아카이브</td>
+      <td>누적 콘텐츠·자료 보관 및 재탐색</td>
+      <td>쌓일수록 찾기 쉽고 재활용·검색이 이어지는가</td>
+      <td>쌓아 두기만 하고 분류·연결 부재</td>
+      </tr>
+      <tr>
+      <td>허브 &amp; 스포크</td>
+      <td>대표 주제(허브/필러)와 세부 글(스포크/클러스터) 연결</td>
+      <td>주제 중복 없이 양방향으로 자연스럽게 이어지는가</td>
+      <td>고아 페이지, 주제 중복, 단순 링크 나열</td>
+      </tr>
+      </tbody></table></div>
+      <h2>4. 랜딩페이지 · CTA · 퍼널 · 전환율(CVR) · 마찰 · 리드 마그넷</h2>
+      <ul>
+      <li><strong>랜딩페이지:</strong> 유입 경로가 약속한 주제·혜택과 첫 화면 메시지가 일치해야 하며, 한 페이지에 여러 목적을 섞지 않습니다.</li>
+      <li><strong>CTA (Call To Action):</strong> 행동과 결과가 분명하게 읽히게 적고, 페이지 맥락과 이어지는 위치에 배치합니다.</li>
+      <li><strong>퍼널 · 전환율(CVR) · 마찰(Friction):</strong> 전환율 분모 정의를 명확히 하고 GA4 전환 이벤트와 UTM 파라미터로 단계별 이탈을 추적합니다. 모바일 입력 부담 등 마찰 요소를 줄이고 필수 항목 위주로 폼을 설계합니다.</li>
+      <li><strong>리드 마그넷:</strong> 연락처와 유용한 자료의 가치 교환임을 분명히 하고, 개인정보 수집·이용 동의와 마케팅 정보 수신 동의를 분리해 받습니다.</li>
+      </ul>
+      <h2>5. 자주 겪는 상황 진단</h2>
+      <div class="table-wrap"><table><thead><tr>
+      <th>상황</th>
+      <th>먼저 의심할 원인</th>
+      <th>현장에서 해볼 확인 방법</th>
+      </tr></thead><tbody>
+      <tr>
+      <td>1. 방문자는 들어오는데 문의·신청이 없어요</td>
+      <td>첫 화면 메시지 불일치, CTA 모호함, 신뢰 요소 부족, 폼 입력 마찰 과다</td>
+      <td>유입(UTM)별 랜딩페이지 첫 화면, CTA 문구·위치, 폼 항목 수 및 모바일 입력 편의 확인</td>
+      </tr>
+      <tr>
+      <td>2. 메뉴가 복잡해요 / 원하는 페이지를 못 찾아요</td>
+      <td>IA 계층·메뉴명 모호함, 아카이브 분류 부족, 허브/스포크 양방향 링크 누락</td>
+      <td>처음 보는 기준에서 핵심 주제 3가지를 찾아보는 동선과 고아 페이지 여부 점검</td>
+      </tr>
+      <tr>
+      <td>3. 리드 마그넷은 받는데 문의가 없어요</td>
+      <td>자료와 본업 주제의 연결 약함, 자료 전달 뒤 후속 흐름 부재, 동의 항목 혼란</td>
+      <td>자료 주제와 다음 안내(CTA) 연결 고리 및 개인정보·마케팅 동의 분리 여부 점검</td>
+      </tr>
+      </tbody></table></div>
+    </article>
+  </main>
+</body>
+</html>

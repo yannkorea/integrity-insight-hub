@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프론트엔드 · 백엔드 · 데이터 · 보안/성능 실무 가이드 (V3) | 인터그리티 인사이트 허브</title>
+  <meta name="description" content="반응형·접근성·DOM/상태 관리와 백엔드 인증·인가, 4xx/5xx 상태 코드 진단, DB 스키마·백업(3-2-1), XSS/CSRF 보안 기준을 다룹니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "프론트엔드 · 백엔드 · 데이터 · 보안/성능 실무 가이드 (V3)",
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-13",
+    "author": { "@type": "Organization", "name": "인터그리티 (INTEGRITY)" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --ink-primary: #1a1f2c;
+      --ink-secondary: #4a5262;
+      --brand-navy: #14243e;
+      --border-line: #e5e2da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.75;
+    }
+    .doc-wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 48px 24px 88px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: var(--brand-navy);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .doc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: 14px;
+      padding: 36px 32px;
+    }
+    .doc-meta {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 1.85rem;
+      color: var(--brand-navy);
+      margin: 0 0 12px;
+      line-height: 1.3;
+    }
+    .doc-lead {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+      margin: 0 0 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-line);
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: var(--brand-navy);
+      margin: 36px 0 14px;
+    }
+    h3 {
+      font-size: 1.1rem;
+      color: var(--ink-primary);
+      margin: 24px 0 10px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--border-line);
+      margin: 28px 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border-line);
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+    }
+    ul, ol {
+      padding-left: 22px;
+      margin: 10px 0 20px;
+    }
+    li { margin-bottom: 8px; }
+    code {
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    pre {
+      background: #1a1f2c;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+  <main class="doc-wrap">
+    <a class="back-link" href="../index.html">← 인사이트 허브 목록으로 돌아가기</a>
+    <article class="doc-card">
+      <div class="doc-meta">A · 웹·인프라·개발 | 기준글 A2 | 최종 수정일: 2026-12-13</div>
+      <h1>프론트엔드 · 백엔드 · 데이터 · 보안/성능 실무 가이드 (V3)</h1>
+      <p class="doc-lead">반응형·접근성·DOM/상태 관리와 백엔드 인증·인가, 4xx/5xx 상태 코드 진단, DB 스키마·백업(3-2-1), XSS/CSRF 보안 기준을 다룹니다.</p>
+      <h2>1. 한눈에 보는 요약: 화면 뒤에서 실제로 일하는 구조</h2>
+      <p>A1이 주소를 연결하고 파일을 띄워 올리는 길과 공간이었다면, <strong>A2는 방문자 눈에 보이는 화면과 조작(프론트엔드), 보이지 않는 규칙과 처리(백엔드), 정보가 쌓이고 오가는 자리(데이터), 그리고 안전과 속도(보안·성능)</strong>를 다룹니다.</p>
+      <h2>2. 보이는 화면과 조작: 프론트엔드 · 반응형 · 상태와 DOM · 접근성</h2>
+      <ul>
+      <li><strong>프론트엔드 (Frontend):</strong> 방문자 브라우저에서 직접 보이고 조작되는 화면·인터페이스 영역(HTML, CSS, JavaScript)입니다. 클라이언트 검증은 입력 편의를 돕는 보조 장치이며, 실제 규칙과 보안 판단은 서버 검증이 담당합니다.</li>
+      <li><strong>반응형 웹 (Responsive Web):</strong> 스마트폰, 태블릿, 데스크톱 등 화면 크기와 기기 환경에 맞춰 레이아웃·여백·글자 흐름이 유연하게 조절되는 설계 방식입니다.</li>
+      <li><strong>DOM과 상태 (State):</strong> DOM은 브라우저가 HTML 문서를 읽어 화면 요소들을 다룰 수 있게 만든 구조 모델이며, 상태(State)는 탭 열림·닫힘, 필터 선택, 입력 값처럼 현재 화면에서 변하는 데이터 값입니다.</li>
+      <li><strong>웹 접근성 (Accessibility):</strong> 이미지 대체 텍스트(alt), 키보드 이동 순서와 초점 표시, 글자와 배경의 명도 대비를 기본으로 챙깁니다.</li>
+      </ul>
+      <h2>3. 보이지 않는 처리와 규칙: 백엔드 · 세션/쿠키/JWT · 인증/인가 · 오류 상태(4xx/5xx)</h2>
+      <ul>
+      <li><strong>백엔드 (Backend):</strong> 화면 뒤에서 요청 처리, 비즈니스 규칙, 인증·인가 확인, DB 조회·저장, 외부 연동을 담당하는 서버·로직 영역입니다.</li>
+      <li><strong>쿠키 · 세션 · 토큰 (JWT):</strong> 쿠키는 브라우저가 저장해 요청마다 보내는 작은 데이터 조각이고, 세션은 서버 쪽에 로그인 상태를 유지하며 세션 ID로 연결하는 방식이며, 토큰(JWT)은 인증·권한 정보를 담아 전달하는 형식입니다. 인증 쿠키에는 HttpOnly와 Secure 속성을 적용합니다.</li>
+      <li><strong>인증 (Authentication) vs 인가 (Authorization):</strong> 인증은 &quot;누구인지 확인하는 것(로그인)&quot;이고, 인가는 &quot;확인된 사람이 무엇을 할 수 있는지 허락하는 것(권한 범위)&quot;입니다.</li>
+      </ul>
+      <div class="table-wrap"><table><thead><tr>
+      <th>구분</th>
+      <th>의미 축</th>
+      <th>대표 코드 예시</th>
+      <th>먼저 볼 지점</th>
+      <th>실무상 주의점</th>
+      </tr></thead><tbody>
+      <tr>
+      <td>4xx 계열</td>
+      <td>요청 경로·입력·인증/권한 측 문제</td>
+      <td>400, 401(미인증), 403(권한 없음), 404</td>
+      <td>주소(URL) 철자, 폼 입력값, 로그인(401) 여부와 권한(403) 범위</td>
+      <td>401은 로그인 확인, 403은 권한 부족 문제이며 주소 이동은 3xx 영역</td>
+      </tr>
+      <tr>
+      <td>5xx 계열</td>
+      <td>서버·처리 로직·연동 측 오류</td>
+      <td>500, 502, 503</td>
+      <td>서버·함수 실행 로그, 외부 API 응답 상태, 배포 직후 변경 사항</td>
+      <td>에러 화면만 보고 서버 오류인지 요청 오류인지 단정하지 말고 상태 코드와 로그 확인</td>
+      </tr>
+      </tbody></table></div>
+      <h2>4. 정보가 쌓이고 오가는 자리: 데이터베이스 · 스키마/무결성/인덱스 · 백업/RPO·RTO</h2>
+      <ul>
+      <li><strong>데이터베이스 (Database, DB):</strong> 영구 보관해야 할 회원, 문의, 주문, 콘텐츠 데이터를 체계적으로 저장·조회·수정·삭제하는 저장소입니다.</li>
+      <li><strong>스키마 · 데이터 무결성 · 인덱스:</strong> 스키마는 데이터 구조 설계, 무결성은 데이터가 정확하고 일관되게 유지되는 상태, 인덱스는 빠른 조회를 위한 색인 구조입니다.</li>
+      <li><strong>백업 · 복구 · RPO / RTO:</strong> RPO는 허용 가능한 데이터 손실 시점, RTO는 서비스 복구 목표 시간입니다. 복사본 3개, 매체 2종류, 외부 1곳 보관이라는 3-2-1 원칙과 주기적인 복구 연습(Restore Test)으로 검증합니다.</li>
+      </ul>
+      <h2>5. 안전과 속도: 보안 · 성능/레이턴시/처리량 · 최적화/로그·모니터링</h2>
+      <ul>
+      <li><strong>주요 보안 위협과 방어:</strong> XSS(입력값 검증·출력 이스케이프·HttpOnly 쿠키), CSRF(요청 토큰·SameSite 정책), SQL 인젝션(파라미터 바인딩), 비밀번호 해시 저장, CORS 정책, 레이트 리밋(Rate Limit), 노출된 비밀키의 즉시 폐기(Revoke) 후 재발급을 준수합니다.</li>
+      <li><strong>Core Web Vitals 성능 지표:</strong> LCP(주요 화면 표시 속도), INP(클릭·입력 반응성), CLS(누적 레이아웃 이동)를 Lighthouse나 PageSpeed Insights로 측정해 최적화합니다.</li>
+      </ul>
+      <h2>6. 자주 겪는 상황 진단</h2>
+      <div class="table-wrap"><table><thead><tr>
+      <th>상황</th>
+      <th>먼저 의심할 원인</th>
+      <th>현장에서 해볼 확인 방법</th>
+      </tr></thead><tbody>
+      <tr>
+      <td>1. 버튼·메뉴·폼이 반응하지 않아요</td>
+      <td>프론트엔드 스크립트 오류, DOM·상태 불일치, 모바일 레이아웃 겹침, 4xx/5xx 실패</td>
+      <td>브라우저 개발자 도구(콘솔·네트워크 탭)와 시크릿 창으로 오류·응답 코드 확인</td>
+      </tr>
+      <tr>
+      <td>2. 저장·조회·로그인 상태가 이상해요</td>
+      <td>세션/쿠키/JWT 만료·설정 꼬임, 인증(401)과 인가(403) 구분 누락, DB 스키마 불일치</td>
+      <td>시크릿 창으로 재확인하고 쿠키 속성·계정 권한·서버 로그와 DB 저장 결과 점검</td>
+      </tr>
+      <tr>
+      <td>3. 화면이 느리거나 버벅여요</td>
+      <td>브라우저·CDN 캐시, 네트워크 레이턴시, LCP/INP/CLS 자산 병목, DB 인덱스 부재</td>
+      <td>Lighthouse·PageSpeed Insights와 개발자 도구 네트워크 탭으로 병목 순서 확인</td>
+      </tr>
+      </tbody></table></div>
+    </article>
+  </main>
+</body>
+</html>

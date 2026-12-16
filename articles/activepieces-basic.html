@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>액티브피시스(Activepieces) 기초 사용 매뉴얼 | 인터그리티 인사이트 허브</title>
+  <meta name="description" content="코딩 없이 여러 앱을 연결하는 노코드 업무 자동화 툴 액티브피시스(Activepieces)의 4대 핵심 용어와 5단계 첫 자동화 구축 매뉴얼입니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "액티브피시스(Activepieces) 기초 사용 매뉴얼",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": { "@type": "Organization", "name": "인터그리티 (INTEGRITY)" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --ink-primary: #1a1f2c;
+      --ink-secondary: #4a5262;
+      --brand-navy: #14243e;
+      --border-line: #e5e2da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.75;
+    }
+    .doc-wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 48px 24px 88px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: var(--brand-navy);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .doc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: 14px;
+      padding: 36px 32px;
+    }
+    .doc-meta {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 1.85rem;
+      color: var(--brand-navy);
+      margin: 0 0 12px;
+      line-height: 1.3;
+    }
+    .doc-lead {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+      margin: 0 0 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-line);
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: var(--brand-navy);
+      margin: 36px 0 14px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border-line);
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+    }
+    ul, ol {
+      padding-left: 22px;
+      margin: 10px 0 20px;
+    }
+    li { margin-bottom: 8px; }
+    code {
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+  </style>
+</head>
+<body>
+  <main class="doc-wrap">
+    <a class="back-link" href="../index.html">← 인사이트 허브 목록으로 돌아가기</a>
+    <article class="doc-card">
+      <div class="doc-meta">D · 업무 자동화·툴 | 자동화 01 | 최종 수정일: 2026-12-17</div>
+      <h1>액티브피시스(Activepieces) 기초 사용 매뉴얼</h1>
+      <p class="doc-lead">누구나 쉽게 따라 하는 노코드 업무 자동화 및 AI 연동 실전 가이드</p>
+
+      <h2>1. 액티브피시스(Activepieces)란?</h2>
+      <ul>
+        <li>코딩 없이 여러 앱과 웹 서비스를 연결해 반복 업무를 자동으로 처리하는 노코드 업무 자동화(Workflow Automation) 플랫폼입니다.</li>
+        <li><strong>주요 특징:</strong> 직관적인 화면 구성, AI 에이전트 및 MCP(Model Context Protocol) 기본 연동 지원, Make·Zapier 대비 가벼운 구조와 합리적인 플랜을 제공합니다.</li>
+      </ul>
+
+      <h2>2. 화면 구성과 핵심 용어 4가지</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>핵심 용어</th>
+              <th>개념 정의</th>
+              <th>대표 예시</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>플로우 (Flow)</strong></td>
+              <td>하나의 완성된 자동화 작업 단위</td>
+              <td>구글 폼 접수 시 이메일 자동 발송 및 시트 기록</td>
+            </tr>
+            <tr>
+              <td><strong>트리거 (Trigger)</strong></td>
+              <td>자동화를 시작하게 만드는 '방아쇠' 조건</td>
+              <td>매일 아침 9시, 새 이메일 수신, 시트 새 행 추가</td>
+            </tr>
+            <tr>
+              <td><strong>액션 (Action)</strong></td>
+              <td>트리거 발생 후 실제로 실행되는 작업 단계</td>
+              <td>Gmail 발송, 슬랙 알림, AI 텍스트 요약</td>
+            </tr>
+            <tr>
+              <td><strong>커넥션 (Connection)</strong></td>
+              <td>외부 앱 계정 연동 및 로그인 인증 정보</td>
+              <td>Google 계정 로그인 연동, Slack 봇 인증</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. 첫 자동화(Flow) 만들기: 5단계 실전 가이드</h2>
+      <ol>
+        <li><strong>새 플로우 생성:</strong> 대시보드에서 <code>[+ New Flow]</code> 버튼을 눌러 빈 캔버스 작업 화면을 엽니다.</li>
+        <li><strong>트리거(Trigger) 설정:</strong> 첫 번째 블록을 클릭해 시작 앱과 실행 조건을 지정합니다.
+          <ul>
+            <li>시간 기반: <code>Schedule</code> 선택 후 실행 주기(매시간, 매일 등) 설정</li>
+            <li>이벤트 기반: <code>Google Forms</code> 또는 <code>Google Sheets</code> 선택 후 계정 연결(Connection) 및 대상 파일 지정</li>
+          </ul>
+        </li>
+        <li><strong>액션(Action) 추가 및 연결:</strong> 트리거 아래 <code>+</code> 버튼을 눌러 실행할 앱과 동작(예: <code>Gmail → Send Email</code>)을 추가합니다.
+          <ul>
+            <li><strong>데이터 매핑(동적 변수 넣기):</strong> 입력 필드를 클릭하면 나타나는 데이터 패널에서 이전 단계(트리거)의 결괏값(신청자 이름, 이메일 주소 등)을 선택해 본문에 삽입합니다.</li>
+          </ul>
+        </li>
+        <li><strong>단계별 테스트 (Test Step):</strong> 각 블록의 <code>[Test Step]</code> 버튼을 눌러 데이터가 올바르게 인입되고 동작하는지 점검합니다.</li>
+        <li><strong>전원 켜기 (Publish / ON):</strong> 테스트가 완료되면 우측 상단 토글 스위치를 <strong>ON(파란색)</strong>으로 켜서 플로우를 실시간 활성화합니다.</li>
+      </ol>
+
+      <h2>4. 운영 및 관리 필수 기능</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>관리 기능</th>
+              <th>주요 역할 및 활용 팁</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>실행 상태 제어 (ON/OFF)</strong></td>
+              <td>우측 상단 토글을 끄면(회색/OFF) 설정값은 그대로 유지된 채 자동 실행만 멈춥니다. 플로우 수정이나 점검 시 사용합니다.</td>
+            </tr>
+            <tr>
+              <td><strong>실행 기록 확인 (Runs)</strong></td>
+              <td>좌측 메뉴의 <code>Runs</code> 탭에서 성공(Succeeded) 및 실패(Failed) 여부와 입출력 단계별 상세 디버그 로그를 열람할 수 있습니다.</td>
+            </tr>
+            <tr>
+              <td><strong>조건 분기 (Branch / Router)</strong></td>
+              <td>조건문(예: 금액 기준, 키워드 포함 여부 등)을 설정해 결과에 따라 실행 경로를 다르게 분기 처리할 수 있습니다.</td>
+            </tr>
+            <tr>
+              <td><strong>AI 및 MCP 연동</strong></td>
+              <td>내장된 AI 피스(Pieces)로 요약·분류를 수행하거나 MCP를 활성화해 외부 AI(Claude Desktop, Cursor 등)에서 액티브피시스 앱 기능을 직접 호출할 수 있습니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
